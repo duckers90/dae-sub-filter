@@ -187,7 +187,13 @@ function appendScoreTag(node, tag) {
 export default async (req) => {
   const url = new URL(req.url);
   if (url.searchParams.get("key") !== ACCESS_TOKEN) {
-    return new Response("Forbidden", { status: 403 });
+    return new Response("Forbidden", {
+      status: 403,
+      headers: {
+        "Cache-Control": "no-store",
+        "Netlify-Vary": "query=key",
+      },
+    });
   }
 
   const apiKey = process.env.IPAPI_KEY;
