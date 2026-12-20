@@ -295,9 +295,14 @@ export default async (req) => {
 
   return new Response(finalList.join("\n"), {
     status: 200,
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Netlify-Vary": "query=key",
+      ...(finalList.length > 0
+        ? { "Netlify-CDN-Cache-Control": "public, durable, max-age=21600, stale-while-revalidate=3600" }
+        : { "Cache-Control": "no-store" }),
+    },
   });
-};
 
 export const config = {
   path: "/clean",
